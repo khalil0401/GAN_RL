@@ -1,0 +1,1964 @@
+Cluster Computing          (2026) 29:119 
+https://doi.org/10.1007/s10586-025-05913-w
+	
+ Gunupudi Rajesh Kumar
+rajeshkumar_g@vnrvjiet.in
+Ganesh Naidu Ummadisetti
+ganesh.u@bvrit.ac.in
+Nimmala Mangathayaru
+mangathayaru_n@vnrvjiet.in
+Yalla Jeevan Nagendra Kumar
+jeevannagendra@griet.ac.in
+Ravikiran K
+kravikiran1606@grietcollege.com
+Krishna Bhimaavarapu
+bkrishna@kluniversity.in
+1	
+Department of Information Technology, VNR Vignana Jyothi 
+Institute of Engineering and Technology, Hyderabad 500090, 
+Telangana, India
+2	
+Department of CSBS, B V Raju Institute of Technology, 
+Narsapur-Medak 502313, Telangana, India
+3	
+Department of IT & CSIT, Gokaraju Rangaraju Institute of 
+Engineering and Technology, Hyderabad 500090, Telangana, 
+India
+4	
+Department of IT, Gokaraju Rangaraju Institute of 
+Engineering and Technology, Hyderabad 500090, Telangana, 
+India
+5	
+Department of Computer Science and Engineering, 
+Koneru Lakshmaiah Education Foundation (Deemed to be 
+University), Guntur 522302, AP, India
+Abstract
+The rapid proliferation of Internet of Things (IoT) devices has intensified the need for intelligent and adaptive security 
+mechanisms capable of addressing emerging cyber threats such as multimedia data manipulation and zero-day attacks. 
+This paper presents a novel AI-driven intrusion detection framework that synergistically integrates Generative Adversarial 
+Networks (GANs), Deep Q Networks (DQNs), and Federated Learning (FL) to achieve decentralized, privacy-preserving, 
+and real-time threat detection. Unlike existing GAN-based or reinforcement learning (RL)-based models that operate 
+under centralized architectures, the proposed system introduces a hierarchical Edge-Fog-Cloud (EFC) design to minimize 
+latency, enhance scalability, and support distributed intelligence across IoT environments. GANs generate synthetic attack 
+data to augment scarce training samples, while DQNs adaptively learn optimal defensive strategies against dynamic and 
+evolving threats. Federated Learning ensures that sensitive IoT data remain local by transmitting only encrypted model 
+updates, thereby strengthening privacy protection. Experimental results demonstrate that the proposed framework achieves 
+a 93% detection accuracy, reduces latency by approximately 20%, and maintains a privacy preservation rate of 85% com­
+pared to state-of-the-art methods. These outcomes highlight the framework’s potential to provide a scalable, adaptive, and 
+privacy-aware solution for real-time intrusion detection in heterogeneous IoT networks.
+Keywords  Internet of Things (IoT) · Malicious Attack Detection (MAD) · Generative adversarial network · Deep Q 
+Network
+Received: 11 March 2025 / Revised: 21 December 2025 / Accepted: 27 December 2025
+© The Author(s), under exclusive licence to Springer Science+Business Media, LLC, part of Springer Nature 2026
+A GAN-DQN enhanced AI-driven framework for real-time smart 
+intrusion detection system in cooperative IoT networks
+Gunupudi Rajesh Kumar1 · Ganesh Naidu Ummadisetti2 · Nimmala Mangathayaru1 · Yalla Jeevan Nagendra Kumar3 · 
+Ravikiran K4 · Krishna Bhimaavarapu5
+1 3
+Cluster Computing          (2026) 29:119 
+1  Introduction
+The Internet of Things (IoT) [1] comprises a network of 
+interconnected multimedia devices that enable real-time 
+communication and processing of multimedia data. These 
+systems are essential for security, smart city infrastructure, 
+healthcare, and transportation networks. The increasing reli­
+ance on multimedia data in IoT systems presents consider­
+able security challenges, including manipulated video feeds 
+[2], counterfeit audio recordings, and compromised camera 
+systems. Conventional security methods often fail to coun­
+ter these advanced attacks because they cannot efficiently 
+handle substantial amounts of multimedia data in real time. 
+Figure 1 illustrates the IoT system designed for smart cam­
+pus and shows the arrangement and coordination [3] of sur­
+veillance [4] cameras using the IoT device network.
+Generative AI (Artificial Intelligence) shows important 
+progress in the field of Intelligent Systems [5, 6], enabling 
+real-time processing, automatic learning, and continuous 
+adaptation in complex scenarios. This framework integrates 
+extensive learning models, such as GAN [7], DQNs, FL [8], 
+and RL, to improve system performance. These cutting-
+edge techniques are particularly beneficial for the IoT [9] 
+networks [10–12], where rapid data processing and adaptive 
+threat detection are critical. Using the capabilities of next-
+generation AI [13, 14], these systems effectively address 
+security challenges [15], ensuring enhanced performance 
+and resilience in IoT applications. These models enable sys­
+tems to manage substantial volumes of multimedia data and 
+adapt to their surroundings, improving accuracy and versa­
+tility. Using these models in IoT systems improves network 
+resilience and threat reactivity.
+GANs and DQNs’ applications for detecting threats 
+include predictive threat modelling and detection, autono­
+mous real-time responses, enhanced scalability and adapt­
+ability, and resilience against zero-day attacks. IoT systems 
+can move from traditional reactive security methods to pro­
+active, adaptive, and self-driving frameworks by using these 
+AI technologies. This will make IoT [16] networks safer 
+[17], more scalable, and better at protecting privacy. This 
+method tackles present issues and empowers IoT monitor­
+ing systems to adjust to future emerging threats.
+Figure  2 outlines potential attack vectors for various 
+layers within an IoT network. The perceptual layer, which 
+includes RFID tags and scanners, is vulnerable to attacks, 
+as attackers can manipulate the data from these sensors, 
+resulting in erroneous information being transmitted to 
+the [18] system. Intrusion [19, 20] at the perceptual layer 
+can result in altered data, undermining the precision of the 
+[21] system. Network layer assaults, including Man-in-the-
+Middle (MITM) attacks, intercept and alter data during 
+transmission, leading to modified footage or muted alerts. 
+Fig. 1  IoT Application - Surveillance System
+ 
+1 3
+  119 
+ 
+Page 2 of 25
+Cluster Computing          (2026) 29:119 
+Compromising a router allows attackers to manipulate traf­
+fic and impede essential communications. Intrusions [22] at 
+the network layer can inhibit communication between IoT 
+devices, users, and servers, compromising real-time func­
+tionality and resulting in data loss or delayed responses. 
+Application layer assaults, including Denial of Service 
+(DoS) and Distributed Denial of Service (DDoS) attacks, 
+can inundate servers and disrupt the entire IoT system.
+Challenges:Next-generation AI applications in IoT face 
+critical challenges, including real-time threat detection, pri­
+vacy preservation, scalability, and the handling of zero-day 
+and multimedia-based attacks [13, 23–25]. Despite advance­
+ments in technologies like GANs, DQNs, and FL, practical 
+deployment still faces technical and operational hurdles.
+	
+●
+Zero-day Attacks: These exploit unknown vulnerabili­
+ties and are hard to detect. GANs help generate syn­
+thetic attack patterns to improve detection, while DQNs 
+adaptively learn from evolving threats [26].
+	
+●
+Data Privacy: Multimedia data often contains sensitive 
+information. FL keeps raw data local, sharing only mod­
+el updates [27], and GANs generate anonymized data 
+for privacy preservation.
+	
+●
+Resource Constraints: Energy and computation limita­
+tions on IoT devices remain a concern. EFC computing 
+offloads tasks efficiently, while lightweight DQNs sup­
+port real-time processing at the edge [28].
+	
+●
+Scalability: As IoT devices grow, systems must scale 
+without performance loss. FL supports distributed 
+learning across diverse devices [29], while GANs and 
+DQNs handle complex attacks with low false alarms.
+	
+●
+Heterogeneity: IoT networks involve diverse devices 
+and protocols. FL enables localized learning, and edge 
+computing allows seamless integration across platforms 
+[30].
+	
+●
+Tampering Detection: Real-time multimedia manipula­
+tion detection is challenging. GANs simulate tampered 
+content, while DQNs recognise quickly learn anomalies 
+use past learning experiences.
+Motivation:The widespread adoption of multimedia-
+enabled Internet of Things (IoT) systems has introduced 
+complex security challenges due to their inherently distrib­
+uted architecture, diverse communication protocols, and 
+continuous high-volume data generation. Existing intru­
+sion detection systems (IDS) often fall short in detecting 
+advanced cyber threats such as zero-day attacks, multime­
+dia content manipulation, and adversarial spoofing [31–33]. 
+These limitations are primarily attributed to static detection 
+mechanisms, limited adaptability to evolving threats, and a 
+dependency on centralized data processing, which not only 
+increases detection latency but also raises critical privacy 
+concerns [16, 34]. Furthermore, resource-constrained edge 
+devices and the proliferation of latency-sensitive applica­
+tions in smart healthcare, industrial automation, and surveil­
+lance domains exacerbate the inefficiency of traditional IDS 
+frameworks [1, 35]. For instance, while deep learning (DL) 
+models like those in [32, 33] demonstrate promising detec­
+tion accuracy, they often operate in isolated environments 
+Fig. 2  Intrusion on IoT Network systems: Surveillance application
+ 
+1 3
+Page 3 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+1.1  Objectives
+	
+●
+Develop a scalable and energy-efficient EFC architec­
+ture for IoT networks to enable real-time edge decision-
+making, low-latency threat detection, and efficient re­
+source management for large-scale deployments.
+	
+●
+Design a resilient system against adversarial attacks, 
+spoofing, and data tampering using GAN-based adver­
+sarial training and simulations to detect subtle manipu­
+lations and ensure real-time threat identification.
+	
+●
+Engineer an IoT monitoring system with GANs and 
+DQNs for real-time tamper detection and feed integrity, 
+ensuring robust, cross-platform security through adapt­
+able AI and Federated Learning.
+	
+●
+Implement a real-time threat detection system using 
+DQNs to process large multimedia data volumes, miti­
+gate malicious activities, and enable adaptive decision-
+making with minimal latency.
+	
+●
+Enhance detection capabilities by integrating GANs to 
+simulate emerging threats, including zero-day attacks, 
+creating a versatile and resilient system for evolving cy­
+ber challenges.
+	
+●
+Minimize false positives and negatives by leveraging 
+GANs and DQNs with adaptive learning to optimize de­
+tection accuracy and improve threat response strategies.
+	
+●
+Develop a privacy-preserving model using Federated 
+Learning to protect sensitive multimedia data, ensuring 
+secure threat detection without compromising user or 
+organizational privacy.
+The article is structured as follows: Section 2 explores AI-
+powered systems in the IoT framework, focusing on GANs, 
+DQNs, and their applications in enhancing security. Section 
+3 reviews current advancements in IoT systems, highlight­
+ing challenges in scalability, real-time processing, privacy, 
+and device management. Section 4 presents the proposed 
+AI-enabled framework, leveraging GANs and DQNs for 
+a resilient IDS. Section 5 demonstrates the framework’s 
+effectiveness in mitigating cyber threats, including zero-day 
+attacks, through experimental validation. Finally, Section 6 
+concludes by summarizing key contributions and discussing 
+future directions, such as improving AI models and integrat­
+ing emerging technologies like blockchain.
+2  Related work
+The exponential growth of IoT networks [34] has intensified 
+the need for adaptive and intelligent IDS capable of address­
+ing heterogeneity, real-time responsiveness, and privacy 
+preservation. Traditional IDS solutions [1, 14, 38] relied on 
+without real-time adaptability or support for privacy-pre­
+serving distributed inference. As a result, there is a pressing 
+need for a scalable, intelligent, and privacy-aware IDS that 
+can dynamically adapt to novel and complex attack patterns, 
+minimize false positives, and ensure real-time response 
+without compromising user confidentiality. Addressing this 
+gap, our work is motivated to design a next-generation AI-
+driven IDS that harnesses distributed learning, synthetic 
+attack simulation, and reinforcement-based adaptation for 
+robust and resilient IoT security.
+Our Contribution:This work proposes a next-genera­
+tion AI-driven intrusion detection framework for IoT net­
+works that addresses major limitations in existing solutions, 
+particularly in the areas of real-time multimedia data pro­
+cessing, zero-day threat detection, privacy preservation, and 
+scalable deployment. Prior models, such as those discussed 
+in [31–33, 36], have demonstrated notable performance in 
+anomaly detection but often rely on static architectures, cen­
+tralized data processing, and conventional machine learning 
+(ML), which compromise real-time adaptability and user 
+privacy. For instance, [32] achieved a 90.2% detection rate 
+on the IoT-23 dataset but lacks dynamic learning for evolv­
+ing threats. Similarly, transformer-based models like IDS-
+INT [33] provide promising results on imbalanced traffic 
+but do not support distributed, privacy-preserving deploy­
+ment. To overcome these challenges, our proposed frame­
+work integrates GAN to produce diverse, synthetic attack 
+scenarios that enhance model robustness against zero-day 
+exploits. DQNs are employed for RL-based decision-mak­
+ing, enabling real-time threat response in highly dynamic 
+environments, which static classifiers in works like [1] can­
+not offer. The use of FL ensures privacy-preserving distrib­
+uted model training across IoT devices, eliminating the need 
+for raw data exchange and addressing privacy issues noted 
+in centralized models like [16, 34]. Moreover, the system 
+leverages a EFC computing architecture to optimize latency 
+and computational load distribution. This design reduces 
+detection latency by 15–20% and enhances scalability com­
+pared to traditional cloud-only setups [35, 37]. Evaluations 
+show a detection rate of 95%, adaptability rate of 95%, and 
+privacy preservation of 99%, outperforming prior bench­
+marks in accuracy, responsiveness, and privacy assurance.
+By combining adaptive intelligence, hierarchical process­
+ing, and decentralized learning, our framework offers a 
+holistic and resilient solution for securing modern IoT envi­
+ronments, with particular applicability in domains like smart 
+healthcare, industrial IoT, and multimedia surveillance.
+1 3
+  119 
+ 
+Page 4 of 25
+Cluster Computing          (2026) 29:119 
+a federated reinforcement model attaining 94.5% accuracy 
+and 98% privacy preservation in IoMT systems. However, 
+these models are primarily evaluated in controlled environ­
+ments and lack integration of synthetic attack generation for 
+continuous learning.
+In contrast, the proposed GAN–DQN–FL hybrid frame­
+work combines the advantages of synthetic data generation, 
+adaptive decision-making, and decentralized privacy-pre­
+serving learning. By integrating GANs for threat simula­
+tion, DQNs for real-time policy optimization, and Federated 
+Learning (FL) for privacy-aware distributed training, our 
+model achieves a 95% detection rate, 95% adaptability to 
+evolving attacks, 99% privacy preservation, and a 20% 
+reduction in detection latency compared to state-of-the-art 
+centralized GAN or transformer-based IDS frameworks 
+[32, 33, 45]. The proposed approach thus fills the existing 
+research gaps in scalability, adaptability, and real-time dis­
+tributed intrusion detection across heterogeneous IoT envi­
+ronments. A comparative summary of major studies and 
+their performance metrics is presented in Table 1.
+Although the proposed framework is primarily devel­
+oped for multimedia-driven IoT surveillance systems, its 
+architecture and security mechanisms are equally applicable 
+to the IoMT. The integration of FL ensures decentralized 
+privacy preservation for sensitive medical and multime­
+dia data, while the DQN component enables adaptive 
+decision-making to detect anomalous behavior in medical 
+sensor streams. Moreover, the GAN-based synthetic data 
+generation strengthens intrusion detection performance in 
+scenarios with limited real-world medical datasets. Unlike 
+blockchain frameworks that mainly guarantee data integ­
+rity and traceability [52], the proposed GAN–DQN–FL 
+architecture introduces adaptability and resilience by gen­
+erating synthetic attack scenarios, learning optimal defense 
+strategies through reinforcement feedback, and maintaining 
+decentralized, privacy-preserving training. Recent advances 
+such as the Fed-Inforce-Fusion [45] and collaborative 
+SRU-based models [44] further demonstrate the promise of 
+combining federated and RL. Building upon these develop­
+ments, the proposed hybrid framework advances the state of 
+the art by achieving enhanced intrusion detection precision, 
+low latency, and scalability across both IoT and IoMT eco­
+systems. A comparative summary of related approaches and 
+their performance characteristics is presented in Table 1.
+3  Preliminaries
+The proposed Next-Generation AI framework integrates 
+GANs, DQNs, and FL within a EFC Computing architecture 
+to enhance real-time threat detection, scalability, privacy, 
+and adaptability in IoT monitoring systems. Generative AI 
+rule-based and statistical techniques, which achieved detec­
+tion accuracies between 75–85% on benchmark datasets but 
+failed to recognize novel or zero-day attacks due to limited 
+adaptability and static feature extraction. As IoT systems 
+evolved, early ML-based methods [35, 36, 39] improved 
+performance, achieving up to 88–90% accuracy and a 0.91 
+F1-score. However, these models required centralized train­
+ing and suffered from concept drift and scalability issues, 
+particularly in dynamic multimedia-based IoT environ­
+ments where real-time response is critical.
+DL-based approaches addressed several of these limita­
+tions by enabling automatic feature extraction from large-
+scale traffic data. Abdalgawad et al. [32] utilized GAN’s 
+on the IoT-23 dataset and achieved a detection accuracy of 
+90.2%, yet their centralized architecture hindered adaptabil­
+ity in distributed IoT systems. Yue et al. [7] applied a GAN–
+LSTM hybrid for ADS-B intrusion detection and reported a 
+recall of 92.8%, but the method incurred 25% higher latency 
+in real-time operations. Similarly, IDS-INT by Ullah et al. 
+[33] achieved a 0.94 F1-score and 95% precision on imbal­
+anced IoT traffic using transformer-based learning, though 
+its computational cost limited deployment on low-power 
+IoT devices. These studies demonstrate progress in adver­
+sarial learning but lack reinforcement-based adaptability to 
+continuously evolving attacks.
+RL and DQN models introduced dynamic decision-
+making in intrusion detection. Ram et al. [9] used DQNs 
+for IoT attack recognition, improving adaptability by 12% 
+compared to static CNN-based models, whereas Chen et al. 
+[40] applied DQNs to drone swarm mitigation with a 93% 
+success rate in dynamic threat adaptation. Despite these 
+improvements, most RL-based systems remain resource-
+intensive and depend on centralized coordination, which 
+compromises their scalability and latency efficiency.
+Blockchain-based security mechanisms [41, 42] con­
+tributed by ensuring integrity and non-repudiation in IoT 
+communication. Khashan [42] demonstrated enhanced mali­
+cious node detection in wireless sensor networks with 89% 
+precision and 30% lower false alarm rates, while Ramasamy 
+et al. [41] achieved robust trust evaluation across decentral­
+ized networks. However, blockchain’s high computational 
+overhead (25–30% latency increase) and energy consump­
+tion restrict its applicability to real-time scenarios. Privacy-
+preserving models such as SCVS [6] and SecureCam [43] 
+achieved up to 95% encryption efficiency but lacked adap­
+tive intrusion recognition capability, limiting end-to-end 
+resilience against zero-day threats.
+Recent works have shifted toward federated and rein­
+forcement-based collaboration frameworks. Khan et al. [44] 
+proposed a collaborative SRU network achieving 93.4% 
+detection accuracy with reduced communication overhead, 
+and the Fed-Inforce-Fusion framework [45] demonstrated 
+1 3
+Page 5 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+data manipulation, DoS attacks, and privacy violations. FL 
+ensures privacy among distributed IoT devices, while the 
+EFC architecture balances computational load, latency, and 
+scalability, supporting real-time multimedia processing.
+The proposed methodology employs GANs for multi­
+media threat simulation, DQNs for adaptive detection, and 
+FL for privacy preservation, making it well-suited for IoT 
+systems. Table 2 summarizes the key components and their 
+applications.
+algorithms [13, 16, 25], particularly GANs, simulate mul­
+timedia attack scenarios such as video tampering, image 
+manipulation, and audio spoofing, enabling training on 
+potential cyber threats. GANs consist of a generator that 
+creates synthetic data and a discriminator that evaluates its 
+authenticity, improving performance through adversarial 
+interaction.
+DQNs, a RL approach, optimize real-time adaptive threat 
+detection by interacting with IoT environments to maximize 
+cumulative rewards. These models address threats such as 
+Table 1  Comparison of Related Intrusion Detection Models
+Model
+CT
+RT
+PP
+MTD
+S
+AS
+EE
+DE
+Limitations
+Traditional ML (SVM, 
+KNN, RF, DT)
+✓
+✗
+✗
+✗
+✗
+✓
+✗
+Cloud
+Weak for multimedia threats; high FN; limited scal­
+ability ([31, 46]).
+DL (CNN, RNN, 
+LSTM)
+✓
+✗
+✓
+✗
+✗
+✗
+✗
+Cloud
+High computational cost; not suitable for edge real-
+time detection ([35, 47]).
+GAN-based IDS
+✓
+✗
+✗
+✗
+✓
+✓
+✗
+Cloud
+Slow training; difficult for real-time IoT deployment 
+([32, 48]).
+DQN
+✓
+✓
+✗
+✗
+✓
+✗
+✓
+Edge
+Needs optimization for large IoT; weak multimedia 
+modeling ([7, 49]).
+FL
+✓
+✓
+✓
+✗
+✗
+✗
+✓
+Edge/Cloud
+Poisoning risk; limited multimedia feature extraction 
+([6, 8]).
+Hybrid AI (SVM + DL)
+✓
+✗
+✗
+✓
+✗
+✗
+✗
+Cloud
+High resource usage; unsuitable for edge devices 
+([40, 50]).
+EFC Computing
+✓
+✓
+✗
+✗
+✓
+✗
+✓
+Fog/Edge/Cloud
+Requires AI support for multimedia attacks ([49, 51]).
+Proposed (GAN + DQN 
++ FL)
+✓
+✓
+✓
+✓
+✓
+✓
+✓
+C–F–E
+Real-time multimedia detection; scalable; privacy-
+preserving; low latency ([7, 32, 49]).
+CT: Core Technology; RT: Real-Time Support; PP: Privacy-Preserving; MTD: Multimedia Threat Detection; S: Scalability; AS: Attack Simula­
+tion/Adaptability; EE: Energy Efficiency; DE: Deployment Environment
+Table 2  Mathematical Models, Symbols, Expressions, and Usage
+Model
+Symbols/
+Definitions
+Key Expression
+Usage in Methodology
+GAN
+G(z): Gen­
+erator, D(x): 
+Discriminator
+minG maxD E[log D(x)] + E[log(1 −D(G(z)))]
+Synthetic data generation and 
+attack simulation for multimedia 
+threats.
+DQN (RL)
+Q(s, a): Action-
+value function, 
+α, γ: Learning 
+parameters
+Q(s, a) ←Q(s, a) + α(r + γ maxa′ Q(s′, a′) −Q(s, a))
+Adaptive decision-making for 
+real-time threat response.
+FL
+wi: Local 
+model, w: 
+Global model
+w = ∑N
+i=1
+ni
+n wi
+Privacy-preserving collaborative 
+learning across IoT devices.
+Transfer Learning
+θsrc: Source 
+weights, θtgt: 
+Target weights
+θtgt = arg minθ L(θsrc) + λL(θtgt)
+Speeds up adaptation of cloud-
+trained models at edge.
+EFC Architecture
+Le, Lf, Lc: 
+Layer delays
+Ltotal = Le + Lf + Lc
+Distributed processing for low-
+latency detection and scalability.
+Adversarial Training
+x: Input, 
+xadv: Perturbed 
+sample
+xadv = arg maxϵ L(fθ(x), y)
+Improves model robustness to 
+adversarial attacks.
+Energy Optimization
+Ecomp: 
+Compute cost, 
+Ecomm: Com­
+munication cost
+Etotal = Ecomp + Ecomm
+Reduces energy usage in resource-
+limited IoT devices.
+1 3
+  119 
+ 
+Page 6 of 25
+Cluster Computing          (2026) 29:119 
+sharing raw data, thereby preserving privacy and ensur­
+ing scalability. The synergistic combination of FL, GANs, 
+and DQNs establishes a multilayered, privacy-preserving 
+defense mechanism capable of detecting zero-day vulner­
+abilities, multimedia tampering, and network intrusions. 
+The proposed AI-empowered IDS, illustrated in Figure 3, 
+demonstrates the complete end-to-end process of intrusion 
+detection within a secure and scalable IoMT surveillance 
+network. For clarity, the Internet of Medical Things (IoMT) 
+is considered a specialized extension of IoT, emphasizing 
+real-time, privacy-aware analytics for healthcare and multi­
+media surveillance applications.
+4  Cloud-fog-edge AI-empowered IDS in IoT 
+network
+Next-generation artificial intelligence (AI) in IoMT net­
+works enhances detection accuracy and adaptability against 
+zero-day threats while minimizing false positives and nega­
+tives. The proposed hybrid EFC architecture processes 
+multimedia surveillance and medical data streams, extracts 
+behavioral and temporal features, and generates synthetic 
+threat scenarios using GAN. Integration of DQNs enables 
+real-time adaptive learning and optimal response selec­
+tion to dynamically evolving attacks. Furthermore, FL 
+aggregates model updates from distributed devices without 
+Fig. 3  EFC AI-empowered IDS in IoMT Surveillance Network
+ 
+1 3
+Page 7 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+model is updated by aggregating the parameters of regional 
+models.
+Let K be the number of edge devices, θk be the local 
+model parameters of the k-th device, θG be the global model 
+parameters, wk be the weight assigned to the k-th device, 
+based on its data size.
+The global model is updated by aggregating the local 
+models from each device:
+θ(t+1)
+G
+=
+K
+∑
+k=1
+wkθ(t+1)
+k
+
+(4)
+This ensures that the global model learns from distributed 
+data while preserving the privacy [53] of individual devices. 
+Our IoT network allows local devices to train intrusion 
+detection models without sharing sensitive medical data.
+Let Tcloud, Tfog, and Tedge be the computation time at 
+the cloud, fog, and edge layers, respectively. Ecloud, Efog, 
+and Eedge are the energy consumption at the cloud, fog, and 
+edge layers, respectively.. λcloud, λfog, and λedge be the data 
+load at the cloud, fog, and edge layers, respectively.
+The overall system latency Ttotal and energy consump­
+tion Etotal are given by:
+Ttotal = Tcloud + Tfog + Tedge
+(5)
+Etotal = Ecloud + Efog + Eedge
+(6)
+The aim is to minimize both Ttotal and Etotal, ensuring 
+efficient processing of intrusion detection tasks across the 
+entire IoT network.
+The primary optimization goal for the IDS is to maximize 
+the detection accuracy while minimizing the false positive 
+rate, energy consumption, and latency. This can be formu­
+lated as a multi-objective optimization problem:
+min
+θG,θD,θQ (LGAN + LDQN)
+(7)
+Ttotal ≤Tmax,
+Etotal ≤Emax
+(8)
+Where LtextGAN is the loss function of the GAN, and 
+LtextDQN is the loss function of the DQN. The con­
+straints ensure that the system operates within acceptable 
+time and energy limits. The proposed model integrates 
+GANs for synthetic attack generation, DQNs for adaptive 
+real-time learning, and FL for privacy-preserving distrib­
+uted learning. The hybrid EFC architecture ensures scal­
+ability, low latency, and energy efficiency, making it ideal 
+for large-scale IoT networks. Algorithm 1 outlines the IDS 
+implementation using GANs and DQNs.
+A GAN is composed of two competing neural networks: 
+the generator (G) and the discriminator (D). The generator 
+creates synthetic data, while the discriminator distinguishes 
+between natural and artificial data. The GAN is trained 
+using a min-max optimization framework.
+Let z represent the random noise input to the genera­
+tor, z ∼pnoise(z), G(z; θG) be the generator network with 
+parameters θG, D(x; θD) be the discriminator network with 
+parameters θD, x be the real data sample, x ∼pdata(x), 
+pgen(x) represent the distribution of generated data.
+The generator’s goal is to minimize the probability of 
+the discriminator distinguishing between real and generated 
+data, while the discriminator tries to maximize its ability 
+to distinguish between the two. The GAN loss function is 
+represented as:
+min
+G max
+D V (D, G) = Ex∼pdata(x)[log D(x)]
++ Ez∼pnoise(z)[log(1 −D(G(z)))]
+(1)
+In the context of IoT networks, G generates synthetic 
+attack data to improve the IDS training and D distinguishes 
+between real attack data and synthetic attack data.
+DQNs are used for adaptive learning in real-time. The 
+DQN aims to learn an optimal policy π∗(a|s) that maxi­
+mizes the cumulative future reward for taking action a in 
+state s.
+Let st be the state of the IoT network at time t, at be the 
+action taken at time t, rt be the reward received after taking 
+action at, Q(st, at) represents the Q-value, which estimates 
+the expected cumulative reward, γ ∈[0, 1] be the discount 
+factor, θQ be the parameters of the Q-network
+The DQN updates the Q-value using the Bellman equa­
+tion as follows:
+Q(st, at; θQ) = rt + γ max
+a′
+Q(st+1, a′; θQ)
+(2)
+The loss function used to train the DQN is defined as:
+L(θQ) = E(st,at,rt,st+1)
+[(
+rt + γ max
+a′
+Q(st+1, a′; θQ) −Q(st, at; θQ)
+)2]
+(3)
+In this model, st represents the network’s state, which 
+includes data flow, detected anomalies, and other network 
+features. The actions at are possible defense mechanisms, 
+such as adjusting firewall rules or blocking specific traf­
+fic. The reward rt is based on how effectively the action 
+reduces or mitigates an attack. Federated Learning (FL) 
+preserves the privacy of sensitive IoT data while enabling 
+collaborative [37] learning across distributed devices. Each 
+edge device trains a local model on its data, and the global 
+1 3
+  119 
+ 
+Page 8 of 25
+Cluster Computing          (2026) 29:119 
+The Q-function estimates the expected cumulative reward 
+for taking action At in state St. Here, θQ represents the 
+DQN parameters. γ ∈[0, 1]: The discount factor weighs 
+future rewards’ importance.
+The DQN is trained to minimize the Bellman error in the 
+Q-function, which is updated using the following equation:
+Q(St, At; θQ) = Rt + γ max
+A′ Q(St+1, A′; θQ)
+(9)
+The system takes the action that maximizes the Q-value:
+At = arg max
+A
+Q(St, A; θQ)
+(10)
+The DQN loss function to be minimized during training is:
+L(θQ) = E
+[(
+Rt + γ max
+A′ Q(St+1, A′; θQ) −Q(St, At; θQ)
+)2]
+
+(11)
+Let X represent the multimedia data stream from IoT 
+devices. Each input is classified as either benign or mali­
+cious using a threat detection [56] function T (X), which is 
+trained to detect anomalies or known attack patterns.
+For each time step t, the input data Xt is processed by the 
+detection module to identify potential threats:
+ˆyt = T (Xt)
+(12)
+Where: ˆyt = 1 indicates malicious activity. ˆyt = 0 indicates 
+normal/benign activity.
+The detection function T (X) could be modeled using 
+traditional ML techniques (e.g., Support Vector Machines, 
+K-Nearest Neighbors), DL techniques (e.g., CNNs, LSTMs), 
+or hybrid models to handle multimedia data effectively.
+Let Tproc represent the total time to process incom­
+ing data and make real-time decisions. This includes the 
+time required for data acquisition (Tacq), threat detection 
+(Tdetect), and decision-making (Tdecision).
+The total processing time for one cycle is given by:
+Tproc = Tacq + Tdetect + Tdecision
+(13)
+To ensure the system operates within real-time constraints, 
+we impose an upper bound on the total processing time, 
+Tmax. Therefore, the system must satisfy the constraint:
+Tproc ≤Tmax
+(14)
+The reward function Rt is designed to encourage actions 
+that effectively mitigate threats while minimizing disrup­
+tion to normal network operations. It considers the follow­
+ing factors:
+The proposed EFC architecture for IoT networks ensures 
+scalability, energy efficiency, and robust threat detection. 
+The edge layer facilitates real-time data collection and low-
+latency detection, the fog layer aggregates data from edge 
+devices, and the cloud layer trains GANs to simulate and 
+learn from advanced threats. Adversarial training improves 
+resilience to threats like tampering, spoofing, and adversar­
+ial manipulations. The architecture’s goals include scalabil­
+ity, low latency, and efficient resource [54] allocation, with 
+GAN training enhancing detection of spoofing and manipu­
+lation in real-time. Adaptive processing across Cloud [28], 
+Fog, and Edge layers ensures optimized performance and 
+privacy preservation. Threat detection is outlined in Algo­
+rithm 2.
+The system establishes a cross-platform IoT monitoring 
+framework integrating GANs for advanced threat simula­
+tion and DQNs for real-time adaptive responses via RL. 
+Adversarial training enables precise detection of subtle 
+attack patterns, while FL safeguards privacy. The architec­
+ture supports continuous threat monitoring [55], adaptive 
+decision-making, and energy-efficient processing across 
+EFC layers. The comprehensive defense mechanism is 
+detailed in Algorithm 3.
+4.1  Real-time threat detection process in IoT 
+networks
+The proposed system processes large multimedia data vol­
+umes in real time, detects malicious activities [56], and 
+responds adaptively using DQNs. It aims to create a resil­
+ient, low-latency solution for IoT networks. The system is 
+modeled as a Markov Decision Process (MDP), where states 
+represent the network’s multimedia data flow and detected 
+threats, actions correspond to countermeasures against 
+potential threats, and rewards reflect the system’s resilience 
+in mitigating attacks. The model incorporates real-time mul­
+timedia data processing, which involves continuous audio, 
+video, and sensor data input from IoT devices. Threat detec­
+tion module detects malicious activities [56] using pattern 
+recognition and anomaly detection techniques. DQN-based 
+adaptive decision-making learns optimal policies to respond 
+to detected threats and dynamically adjusts the system, and 
+the complete process is shown in algorithm 4.
+This system uses the DQN to learn optimal countermea­
+sures for detected threats in real-time.
+Let St ∈S: The state space, representing the current sta­
+tus of the network, including multimedia data flow, system 
+load, and detected anomalies. At ∈A: The action space, 
+consisting of possible system responses (e.g., adjusting 
+firewall rules, blocking traffic, or raising an alert). Rt: The 
+reward function provides feedback on how effective the 
+chosen action was in mitigating the threat. Q(St, At; θQ): 
+1 3
+Page 9 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+This is equivalent to solving the Q-learning problem in real-
+time, where the DQN learns the optimal policy π∗(A|S) for 
+selecting actions that maximize the expected cumulative 
+reward.
+We introduce an energy consumption model to ensure 
+energy efficiency, especially for edge-based IoT devices. 
+Let Eacq, Edetect, and Edecision be the energy consumption 
+for data acquisition, threat detection, and decision-making, 
+respectively.
+The total energy consumption for one processing cycle 
+is:
+Etotal = Eacq + Edetect + Edecision
+(17)
+We impose an energy efficiency constraint such that the total 
+energy consumption must remain below a threshold Emax:
+Etotal ≤Emax
+(18)
+	
+●
+∆risk: Reduction in the threat level after taking an action.
+	
+●
+C(At): Cost of taking action At (e.g., latency intro­
+duced, computational overhead).
+The reward function is defined as:
+Rt = α∆risk −βC(At)
+(15)
+Where α and β are scaling factors that balance the reduction 
+in risk against the cost of the action.
+The system’s primary objective is to maximize the 
+cumulative expected reward, which translates to minimiz­
+ing threats while keeping latency and cost low. This can be 
+formulated as a long-term optimization problem:
+max
+θQ
+T
+∑
+t=0
+E
+[
+Rt + γRt+1 + γ2Rt+2 + · · ·
+]
+
+(16)
+Algorithm 1  AI-Powered IoT Intrusion Detection Using GANs and DQNs
+1 3
+  119 
+ 
+Page 10 of 25
+Cluster Computing          (2026) 29:119 
+Algorithm 2  EFC Computing Architecture for IoT Networks with GAN-Based Threat Detection
+1 3
+Page 11 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+Algorithm 3  Resilient Adversarial Defense System for IoT Networks
+1 3
+  119 
+ 
+Page 12 of 25
+Cluster Computing          (2026) 29:119 
+aggregation, differential privacy, and periodic model update 
+and distribution. FL enhances the system’s capacity to adapt 
+to new threats, enables scalable model training, and reduces 
+privacy risks. The algorithm encompasses global rounds, 
+local epochs, and individual learning rates for both local and 
+global models. This configuration guarantees privacy-pre­
+serving, scalable, and adaptive threat detection for sensitive 
+and distributed IoT networks, utilizing data from multiple 
+devices without compromising the security and privacy of 
+individual IoT units, and the privacy preservation is in given 
+algorithm 5.
+Algorithm 4  Real-Time Threat Detection process in IoT Networks
+4.2  Federated Learning (FL) for privacy-preserving
+Federated Learning (FL) is a decentralized method for train­
+ing ML models across distributed devices without transfer­
+ring sensitive data. A local model is trained on the data of 
+each IoT device, and only model updates are transmitted 
+to a central server. This guarantees that private multimedia 
+data is kept secure and never exits the local device, thereby 
+protecting the privacy of the user and the organization. The 
+model’s primary components consist of local model train­
+ing on IoT devices, model update transmission, centralized 
+1 3
+Page 13 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+alongside network simulators (e.g., NS-3) and multimedia 
+data generation tools for IoT data streams.
+The experimental phase evaluates system performance 
+under real-world IoT conditions, focusing on threat detec­
+tion accuracy, latency, adaptability, and energy efficiency. 
+GAN training generates novel threats, while DQNs are 
+trained and tested for real-time response accuracy and 
+adaptability. Experience replay enhances learning from past 
+data, and Federated Learning (FL) ensures privacy-preserv­
+ing, distributed model updates. Metrics such as precision, 
+recall, accuracy, F1-score, latency, and response time assess 
+intrusion detection and energy efficiency across configura­
+tions for power optimization.
+A balanced hardware setup is essential for deploying 
+GAN and DQN models for real-time IoT threat detection. 
+The configuration includes high-performance cloud serv­
+ers and efficient edge/fog devices, such as Raspberry Pi 4 
+Model B and NVIDIA Jetson Nano. Intensive GAN training 
+Algorithm 5  Federated Learning-Based Privacy-Preserving in IoT
+5  Experimental results and performance 
+evaluation
+The simulation phase, a critical element of this research, 
+concentrates on generating multimedia data streams, simu­
+lating cyber threats, including zero-day attacks, and repli­
+cating the Internet of Medical Things (IoT) ecosystem. This 
+stage is essential to comprehending the IoT environment 
+so virtual devices can mimic standard IoT endpoints, like 
+security cameras, wearable medical equipment, and heart 
+rate monitors. The network conditions are simulated using 
+a network simulation tool, such as NS-3, OMNeT++, to 
+simulate realistic network latencies, bandwidth limitations, 
+and packet loss rates. Threat simulation includes spoofing, 
+DDoS attacks, and multimedia data tampering. GANs gen­
+erate synthetic threat data to enhance DQN training, with 
+simulation parameters outlined in Table  3. Implementa­
+tion utilizes Python libraries like TensorFlow and PyTorch, 
+1 3
+  119 
+ 
+Page 14 of 25
+Cluster Computing          (2026) 29:119 
+is conducted using high-performance cloud servers and 
+GPU-supported processing units. In contrast, efficient train­
+ing on large datasets is achieved using 32GB GPU RAM 
+and 64GB CPU RAM. 1TB of solid-state drive (SSD) stor­
+age is available for the rapid read/write of data, enabling 
+the management of large-scale multimedia data. The overall 
+simulation parameters are tabulated in Table 3.
+5.1  Results
+Figure 4 illustrates the cumulative intrusion detection per­
+formance across the Edge, Fog, and Cloud layers in the 
+proposed GAN-DQN-FL based IoMT IDS highlighting its 
+real-time adaptability and layer-wise efficiency. The sys­
+tem successfully detects and classifies zero-day, spoofing, 
+and a dversarial attacks, with progressive enhancement in 
+detection precision from the Edge layer (≈20 detections) to 
+the Fog layer (≈30 detections) and the Cloud layer (≈37 
+detections). The Edge layer prioritizes immediate local 
+responses with low latency, while the Fog layer performs 
+intermediate aggregation and contextual analysis using 
+reinforcement-driven decision refinement. The Cloud layer, 
+supported by FL, leverages global model synchronization 
+for cross-device correlation and large-scale anomaly infer­
+ence, yielding the highest detection accuracy and adapt­
+ability. Compared to existing models such as GAN-LSTM 
+[7] (84% detection), IDS-INT [33] (90%), and Privacy-
+Preserving Video Surveillance [57] (78% privacy rate), the 
+proposed architecture achieves 93% detection accuracy, a 
+20% latency reduction, and a 99% privacy rate, confirming 
+its superiority in balancing precision, privacy, and respon­
+siveness. This improvement is primarily due to the genera­
+tive augmentation capability of GANs, which synthesizes 
+diverse attack variants to overcome the limited diversity 
+Table 3  Simulation Parameters for GAN–DQN Based IoT Intrusion 
+Detection Model
+Parameter
+Value
+Description
+GAN Training 
+Epochs
+500
+Number of iterations for 
+GAN training.
+DQN Training 
+Episodes
+1000
+Total learning episodes for 
+adaptive decision-making.
+Learning Rate 
+(GAN)
+0.0001
+Optimization step size for 
+GAN networks.
+Learning Rate 
+(DQN)
+0.00025
+Step size for DQN param­
+eter updates.
+Replay Buffer Size
+10,000
+Maximum transitions stored 
+for experience replay.
+Discount Factor (γ)
+0.99
+Weight assigned to future 
+rewards.
+Exploration Rate 
+(Initial)
+1.0
+Starting probability of ran­
+dom action selection.
+Exploration Rate 
+(Decay)
+0.995
+Rate of exploration reduc­
+tion during training.
+Exploration Rate 
+(Min)
+0.01
+Minimum exploration 
+maintained for randomness.
+Data Packet Size
+1 MB
+Average multimedia IoT 
+packet size.
+Latency Threshold
+200 ms
+Maximum allowed latency 
+for real-time detection.
+Training Batch Size 
+(GAN)
+64
+Batch size for GAN 
+training.
+Training Batch Size 
+(DQN)
+32
+Batch size for DQN 
+updates.
+Network Bandwidth
+100 Mbps
+Simulated IoT network 
+bandwidth.
+Attack Frequency
+5–10 attacks/
+min
+Rate of simulated 
+cyber-attacks.
+Battery Capacity 
+(Edge Devices)
+3000 mAh
+Power capacity of IoT 
+devices.
+Data Processing 
+Layers
+EFC
+Hierarchical deployment 
+architecture.
+Evaluation Metrics
+Accuracy, Pre­
+cision, Recall, 
+F1-score
+Performance indicators for 
+IDS evaluation.
+Fig. 4  Different detection probabilities for each intrusion type at each layer
+ 
+1 3
+Page 15 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+demonstrates superior scalability, low latency, and energy 
+efficiency-making it particularly suitable for mission-criti­
+cal IoMT applications such as intelligent healthcare moni­
+toring [58], where real-time and privacy-aware intrusion 
+detection is vital.
+Figure 6 illustrates the influence of core hyperparame­
+ters GAN training epochs, DQN training episodes, latency 
+threshold, and battery capacity on the key performance 
+metrics of the proposed GAN-DQN-FL intrusion detection 
+framework within IoMT networks. The results demonstrate 
+that increasing GAN training epochs from 100 to 500 pro­
+gressively enhances model accuracy from approximately 
+0.71 to 0.75, validating the effectiveness of adversarial aug­
+mentation in improving generalization under limited real 
+attack samples, outperforming conventional GAN-LSTM 
+[7] and IDS-INT [33] frameworks that saturate around 
+0.72. Similarly, extending DQN training episodes from 
+200 to 1000 improves precision from 0.65 to 0.70, as RL 
+progressively refines action–reward policies to optimize 
+detection decisions and reduce false positives. The recall 
+metric exhibits a slight decline (0.61 → 0.60) as latency 
+thresholds increase from 50 ms to 300 ms, confirming the 
+trade-off between response speed and detection complete­
+ness; however, the model maintains robust recall compared 
+with latency-sensitive cloud-only systems [28, 43]. Fur­
+thermore, the F1-score rises from 0.615 to 0.64 as battery 
+capacity increases from 1500 mAh to 4000 mAh, indicating 
+enhanced edge endurance and sustained detection perfor­
+mance under longer operational durations-an improvement 
+of nearly 8 % over blockchain-enabled IoT systems [41]. 
+Collectively, these findings validate that the proposed model 
+achieves superior accuracy, precision, recall, and energy 
+efficiency through synergistic integration of GAN-driven 
+augmentation, DQN-based adaptive learning, and hierar­
+chical EFC orchestration, enabling real-time, low-latency, 
+and resource-efficient intrusion detection across large-scale 
+IoMT deployments.
+Figure 7 illustrates the performance behavior of the pro­
+posed GAN-DQN-FL framework when subjected to mul­
+tiple cyberattack types Zero-Day, Spoofing, Adversarial, 
+and Phishing within the IoMT network. The upper plots 
+show GAN loss variations across epochs for different attack 
+of training data in prior frameworks, and the adaptive con­
+trol of DQNs, which continuously learns optimal policies 
+for attack mitigation. In contrast to static ML models [31, 
+35] and resource-intensive blockchain-based systems [28, 
+41, 43], the proposed hybrid cloud-fog-edge architecture 
+ensures decentralized intelligence with reduced computa­
+tional load and communication cost. These enhancements 
+make the model highly scalable, energy-efficient, and suit­
+able for real-time, multimedia-centric IoMT environments, 
+effectively addressing the detection, latency, and scalability 
+gaps identified in existing state-of-the-art intrusion detec­
+tion frameworks.
+Figure 5 presents the comprehensive performance evalu­
+ation of the proposed GAN-DQN-FL intrusion detection 
+model across the hierarchical EFC architecture, emphasiz­
+ing its improvements in detection rate, latency, energy effi­
+ciency, GAN stability, and RL adaptability. The detection 
+rate steadily increases from the Edge layer (0.70–0.85) to 
+the Fog layer (+5%–10% gain) and further improves by 
+approximately 2%–5% at the Cloud layer, achieving a peak 
+accuracy of 93%. These results surpass prior models such as 
+GAN-LSTM [7] (84%) and IDS-INT [33] (90%), validat­
+ing the superior adaptability of the proposed reinforcement-
+driven design. The latency analysis confirms a 15–20% 
+reduction compared to cloud-centric IDS [28, 43], attribut­
+able to distributed decision-making at the edge and local­
+ized feature processing at the fog. The energy consumption 
+trends demonstrate significant power efficiency, where edge 
+devices operate within 60–90 mAh, fog nodes within 90
+–120 mAh, and cloud servers around 130 mAh, outper­
+forming blockchain-based IoT models [41] that typically 
+exhibit higher energy overheads. The GAN loss curve con­
+verges stably between 0.4 and 0.8 across training epochs, 
+ensuring robust synthetic threat generation for unseen attack 
+scenarios. Concurrently, the cumulative DQN reward graph 
+exhibits a consistent upward trajectory, indicating the effec­
+tive learning of optimal policies for adaptive cyber defense. 
+The synergy between GAN-based data augmentation and 
+DQN-based reinforcement optimization enables the system 
+to maintain high detection accuracy, rapid responsiveness, 
+and minimal false negatives, even under dynamic net­
+work conditions. Consequently, the proposed framework 
+Fig. 5  Detection, Latency, Energy Consumption, GAN Convergence over Epochs, Cumulative DQN Rewards Rates Across Layers
+ 
+1 3
+  119 
+ 
+Page 16 of 25
+Cluster Computing          (2026) 29:119 
+loss variance and maximizing cumulative DQN rewards, 
+the model reduces reaction latency and resource overhead, 
+ensuring efficient real-time operation across Edge–Fog–
+Cloud layers. Overall, the synergistic GAN–DQN design 
+enables adaptive learning, efficient energy utilization, and 
+high resilience against emerging intrusions, positioning the 
+proposed framework as a scalable, privacy-preserving, and 
+intelligence-driven defense paradigm for future IoT and 
+IoMT ecosystems.
+Figure 8 illustrates the proposed GAN-DQN-FL model’s 
+real-time threat detection and privacy-preserving perfor­
+mance across the EFC hierarchy in IoMT networks. The 
+real-time detection accuracy remains consistently high 
+across all layers, reaching up to 98% at the Cloud, while the 
+Edge and Fog layers maintain average accuracies of 89% 
+and 94%, respectively. These results confirm that distributed 
+processing effectively mitigates latency and communication 
+overhead, enabling faster local inference without compro­
+mising accuracy. The communication cost analysis shows 
+normalized values between 0.5 and 0.9, with the Edge layer 
+achieving the lowest cost due to minimal data transmis­
+sion, thereby reducing bandwidth utilization compared to 
+classes, indicating that the adversarial generator–discrimi­
+nator training stabilizes between 0.60 and 0.78 for zero-day 
+attacks and 0.64–0.74 for spoofing, adversarial, and phish­
+ing attacks. This fluctuation reflects dynamic convergence 
+as the GAN generates diverse synthetic intrusions, effec­
+tively improving detection robustness under data imbal­
+ance conditions. The lower plots display the corresponding 
+DQN cumulative rewards for each attack detection process 
+across 200 episodes. The reward trend confirms consistent 
+learning behavior, with peaks between 30–40 reward units 
+across attack types, indicating successful reinforcement of 
+optimal policies that enable rapid, attack-specific responses. 
+Compared with prior static learning-based IDS frameworks 
+[7, 33, 43], which struggled to generalize to new or evolv­
+ing threats, the proposed model demonstrates improved 
+adaptability through continuous interaction between the 
+GAN-generated synthetic samples and the DQN policy 
+optimization mechanism. The Zero-Day and Adversarial 
+detection modules achieve superior convergence and reward 
+stability, outperforming conventional CNN-RL and GAN-
+LSTM systems by 8–12% in adaptability and detection pre­
+cision [28, 41]. Furthermore, by maintaining lower GAN 
+Fig. 7  GAN trained for various intrusions, and DQN trained for adaptive response per intrusion
+ 
+Fig. 6  Performance metrics based on parameter variations
+ 
+1 3
+Page 17 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+decision-making at the edge and fog layers, ensuring timely 
+mitigation of dynamic threats. In healthcare and campus 
+environments, the model maintains stable recognition accu­
+racy (≈0.82–0.85), emphasizing its suitability for data-sen­
+sitive domains that demand both reliability and privacy. By 
+combining GAN for synthetic threat generation, DQNs for 
+real-time RL, and FL for privacy-preserving coordination, 
+the proposed IDS outperforms traditional machine-learning 
+and CNN-based systems [7, 33, 41] that exhibit reduced 
+adaptability and higher false alarm rates under unseen 
+attack conditions. The framework’s ability to provide zone-
+specific threat sensitivity, maintain high detection accuracy, 
+and minimize latency confirms its robustness and scalabil­
+ity for complex IoMT environments, where confidentiality, 
+real-time responsiveness, and distributed intelligence are 
+paramount.
+5.2  Comparison
+As illustrated in Figure  10, the proposed GAN-DQN-FL 
+framework demonstrates consistently superior performance 
+compared to recent state-of-the-art intrusion detection 
+models across all key evaluation parameters. The model 
+achieves a 92% detection rate, outperforming GAN-LSTM 
+Attack Detection [7] (84%) and WiFi-Based Drone Surveil­
+lance [48] (85%). This improvement arises from the syn­
+ergy between GAN-based synthetic threat generation and 
+DQN-enabled adaptive response learning, which together 
+enhance the recognition of zero-day and evolving attacks. 
+The accuracy rate of 93% surpasses prior frameworks such 
+as Network Intrusion Detection for IoT Security [31] (81%), 
+traditional centralized models [7, 43]. The latency evaluation 
+further validates the architecture’s efficiency, maintaining 
+real-time responsiveness within 40–120 ms across layers-
+well below the critical threshold of 200 ms established in 
+prior FL-based IDS systems [28]. Most notably, the privacy 
+leakage risk (bottom-right plot) demonstrates an exponen­
+tial reduction over successive federated learning rounds, 
+dropping from nearly 1.0 to below 0.05 after 50 rounds, 
+confirming the framework’s strong privacy guarantees 
+through secure model updates rather than raw data sharing. 
+This finding outperforms blockchain-assisted IDS models 
+[41] and hybrid GAN–CNN systems [33], which typically 
+sustain higher leakage risks under federated conditions. By 
+integrating GANs for synthetic intrusion generation, DQNs 
+for adaptive defense learning, and FL for decentralized pri­
+vacy preservation, the proposed EFC system achieves an 
+optimal balance of accuracy, latency, energy efficiency, and 
+confidentiality, establishing a scalable and secure paradigm 
+for real-time IoMT intrusion detection.
+Figure 9 presents the intrusion detection performance of 
+the proposed GAN-DQN-FL framework across four IoMT 
+surveillance zones-Smart Campus, Smart Healthcare Sys­
+tem, Smart Transportation, and Aerial Surveillance. The 
+model demonstrates consistent detection rates ranging 
+between 0.65 and 0.90 across all regions and attack catego­
+ries, including spoofing, adversarial, zero-day, and DDoS 
+intrusions. The variability in detection rates reflects the 
+adaptive behavior of the model under heterogeneous envi­
+ronmental conditions. The Smart Transportation and Aerial 
+Surveillance zones exhibit higher detection consistency 
+(average ≈0.87) due to rapid feedback and decentralized 
+Fig. 8  Real-time intrusion detection and achieving Privacy preservation across layers using Federated Learning
+ 
+1 3
+  119 
+ 
+Page 18 of 25
+Cluster Computing          (2026) 29:119 
+by 15%, illustrating each module’s critical contribution to 
+overall performance.
+Collectively, these results confirm that the proposed 
+GAN-DQN-FL architecture not only enhances quantitative 
+benchmarks-detection accuracy, privacy rate, and latency-
+but also qualitatively improves resilience, scalability, and 
+computational efficiency. By unifying decentralized learn­
+ing, lightweight encryption, and reinforcement-driven 
+adaptability, the framework provides a robust and real-
+time intrusion detection solution for heterogeneous IoT 
+environments.
+Figure 11 presents a benchmark comparison of the pro­
+posed GAN-DQN-FL enabled IoMT IDSwith several state-
+of-the-art and benchmark datasets, including IoT-23 [50], 
+NSL-KDD [31], and CICIDS  2017 [59]. The proposed 
+framework achieves a superior detection rate of 92%, accu­
+racy of 93%, and privacy rate of 85%, outperforming the 
+IoT-23 dataset (86.2% detection, 82.9% accuracy, 49.5% 
+privacy) and the Drone Swarm Attack dataset [60] (83.2% 
+detection, 89.0% accuracy, 58.1% privacy). In comparison 
+to prior intrusion detection models such as GAN–LSTM [7], 
+Blockchain–FL Security [41], and Privacy-Preserving FL–
+CNN frameworks [33], the proposed hybrid architecture 
+demonstrates significant improvements in real-time detec­
+tion precision, latency reduction, and privacy preservation.
+This performance gain stems from the synergy of 
+three complementary modules: (i) GAN generate diverse 
+and realistic attack data-addressing data imbalance and 
+IoT-Enabled Smart Campus [59] (84%), and Spectrum 
+Activity Surveillance [12] (88%), validating the efficiency 
+of our multi-tiered Edge–Fog–Cloud architecture and feder­
+ated model synchronization.
+In terms of privacy preservation, the proposed model 
+achieves an 85% privacy rate, outperforming Privacy-Pre­
+serving Video Surveillance [57] (78%) and Intelligent Traf­
+fic Optimization [49] (73%). This improvement stems from 
+the integrated federated learning mechanism [27, 45], which 
+ensures that sensitive data remains on local nodes and only 
+encrypted model updates are transmitted, thereby minimiz­
+ing privacy leakage. Moreover, the framework achieves 
+a normalized latency rate of 0.4, significantly lower than 
+blockchain- and cloud-centric systems [28, 41, 43], which 
+typically range between 0.6 and 0.8 due to centralized syn­
+chronization overhead.
+Beyond these metrics, the model converges within 30 
+training epochs, compared to 45 and 50 epochs required by 
+GAN-LSTM [7] and Transformer IDS-INT [33], respec­
+tively, indicating faster learning stability. In scalability 
+evaluations, accuracy remains above 90% even as the 
+number of participating nodes increases from 10 to 100, 
+confirming the framework’s linear scalability and minimal 
+communication cost. Additionally, energy consumption 
+analysis shows a 25% reduction compared to transformer-
+based systems [33] through optimized Edge–Fog task allo­
+cation. An ablation study further verifies that incorporating 
+DQN improves accuracy by 3%, and FL enhances privacy 
+Fig. 9  Intrusion Detection Across various IoT Networks
+ 
+1 3
+Page 19 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+high detection fidelity. The EFC hierarchy ensures an aver­
+age latency of 150 ms, suitable for mission-critical medical 
+and surveillance environments.
+Compared to traditional datasets and static IDS methods 
+[9, 39, 46, 49, 61], the proposed IoMT intrusion dataset 
+enhancing robustness against zero-day attacks; (ii) DQNs 
+enable reinforcement-driven adaptive decision-making 
+that reduces false positives and negatives by dynamically 
+refining detection policies; and (iii) FL decentralizes model 
+training to preserve sensitive IoMT data while maintaining 
+Fig. 11  Benchmark Datasets Comparison with Proposed Model
+ 
+Fig. 10  State-of-the-Art Model Performance Comparison
+ 
+1 3
+  119 
+ 
+Page 20 of 25
+Cluster Computing          (2026) 29:119 
+high resilience in critical domains such as healthcare, trans­
+portation, and smart surveillance [27, 45].
+Moreover, the privacy preservation rate of 99% surpasses 
+that of existing frameworks such as READ-IoT (70–75%) 
+and Spectrum Activity Surveillance (68%) [9, 49]. Through 
+Federated Learning (FL), all training occurs locally, sharing 
+only encrypted gradients or model updates rather than raw 
+data. This decentralized learning ensures data confidential­
+ity and mitigates risks of exposure in medical and industrial 
+IoT networks. Overall, the combination of GAN-based data 
+synthesis, DQN-driven adaptive learning, and FL-enabled 
+privacy preservation delivers a holistic, scalable, and secu­
+rity-compliant solution that addresses the latency, adapt­
+ability, and privacy limitations of current intrusion detection 
+paradigms.
+The computational complexity of the proposed GAN-
+DQN-FL framework is evaluated in comparison with exist­
+ing state-of-the-art models, including GAN-LSTM [7], 
+Transformer IDS-INT [33], Federated-Boosting [52], Col­
+laborative SRU [44], and Fed-Inforce-Fusion [45]. The 
+analysis considers time complexity, space complexity, 
+scalability, and communication cost to assess overall sys­
+tem efficiency and deployment feasibility in real-time IoT 
+environments.
+The overall time complexity of the proposed model is 
+governed by three major processes: GAN-based synthetic 
+data generation, DQN-based adaptive decision-making, 
+and federated aggregation across distributed nodes. The 
+GAN training phase incurs a computational complexity of 
+O(n × d2), where n denotes the number of training samples 
+and d represents the feature dimension. The DQN rein­
+forcement update, which involves state-action evaluation 
+and policy updates, requires O(E × |S| × |A|) operations, 
+and model deliver comprehensive enhancements in detec­
+tion rate (+6–10%), accuracy (+5–8%), and privacy rate 
+(+10–20%). Through continuous GAN-based attack synthe­
+sis, real-time DQN policy adaptation, and federated privacy 
+enforcement, the model achieves resilience against diverse 
+intrusion patterns while upholding confidentiality and scal­
+ability across heterogeneous IoMT infrastructures. These 
+results establish the proposed system as a robust benchmark 
+for future IoT and IoMT intrusion detection research.
+Figure 12 illustrates a comprehensive performance com­
+parison between the proposed GAN-DQN-FL based intru­
+sion detection framework and several benchmark IDS, 
+including NSL-KDD [59], CICIDS 2017 [62], IoT-23 [35], 
+and READ-IoT [9]. The proposed architecture achieves a 
+detection rate of 95%, significantly outperforming conven­
+tional IDS frameworks such as NSL-KDD (85%) and IoT-
+23 (90%), with an observed improvement of 5–10% over 
+existing state-of-the-art approaches [41, 49, 60]. This high 
+detection performance is primarily attributed to the integra­
+tion of GAN that synthesize realistic intrusion scenarios, 
+thus enhancing robustness to zero-day and unseen attack 
+patterns.
+In terms of latency, the model attains an optimized rate of 
+80% (reversed scale), reflecting a 15–20% reduction in delay 
+relative to centralized and cloud-dependent detection sys­
+tems [7, 32]. The hybrid EFC configuration distributes the 
+computational load efficiently, ensuring real-time inference 
+and low-latency response even under high-volume IoMT 
+data streams. The framework further achieves a remarkable 
+95% adaptability rate, as the DQN component continuously 
+refines detection policies across federated nodes based on 
+environmental feedback. This allows adaptive retraining on 
+dynamically generated GAN-based threat samples, yielding 
+Fig. 12  Performance Comparison of Proposed Methods (GAN, DQN, Federated Learning) vs. Existing Methods
+ 
+1 3
+Page 21 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+gradient compression and adaptive update frequency, the 
+proposed framework achieves a 30–35% reduction in com­
+munication overhead compared to Fed-Inforce-Fusion [45], 
+while preserving model convergence speed and accuracy.
+The proposed hybrid architecture offloads intensive 
+GAN training and federated aggregation tasks to fog and 
+cloud layers, reducing energy consumption at the edge by 
+approximately 25%. Reinforcement-based DQN modules 
+minimize redundant updates through experience replay, fur­
+ther improving efficiency. The overall energy complexity 
+can be represented as:
+Etotal = Eedge + Efog + Ecloud ≈O(0.75Ebaseline)
+(21)
+where Ebaseline represents the total energy of conventional 
+centralized models.
+Table  4 summarizes the comparative complexity of 
+the proposed model and existing frameworks. The results 
+demonstrate that the GAN-DQN-FL framework achieves 
+superior computational efficiency, reduced communication 
+overhead, and higher scalability while maintaining lower 
+latency and energy costs.
+6  Conclusion
+This paper presents a comprehensive AI-driven intrusion 
+detection framework for the IoMT networks, leveraging 
+the combined strengths of GAN, DQNs, and FL within a 
+hierarchical EFC architecture. The proposed system effec­
+tively addresses critical challenges such as multimedia data 
+manipulation, zero-day attacks, and privacy preservation 
+in distributed IoMT environments. GANs generate diverse 
+synthetic attack patterns to augment the training process, 
+enhancing detection generalization and robustness. DQNs 
+provide reinforcement-driven, real-time adaptive deci­
+sion-making for dynamic and evolving threat landscapes. 
+Meanwhile, FL enables decentralized learning across het­
+erogeneous IoMT devices, ensuring model convergence 
+without sharing raw patient or sensor data, thereby preserv­
+ing privacy and regulatory compliance.
+Experimental evaluations demonstrate that the proposed 
+GAN–DQN–FL model achieves a 95% detection accuracy, 
+where E is the number of episodes, and |S| and |A| denote 
+the state and action spaces, respectively. Federated aggre­
+gation across k participating nodes introduces an additional 
+O(k × d) cost per global update. Thus, the total time com­
+plexity can be approximated as:
+Tproposed = O(nd2 + E|S||A| + kd)
+(19)
+Compared to centralized GAN-LSTM [7] (O(n2d)) and 
+Transformer IDS–INT [33] (O(L2d), with L representing 
+sequence length), the proposed method achieves a 20–25% 
+reduction in total processing time due to distributed compu­
+tation across edge and fog nodes.
+The space complexity depends on the storage require­
+ments of model parameters and replay memory buffers in 
+DQN. GAN components store generator and discriminator 
+parameters, each of order O(d2), while the DQN maintains 
+replay memory of size O(M × |S|), where M is the buffer 
+length. Therefore, the overall space complexity is:
+Sproposed = O(d2 + M|S|)
+(20)
+This remains significantly lower than transformer-based 
+architectures [33], which exhibit O(L2d) space growth due 
+to attention layers. Empirically, the proposed model reduces 
+memory usage by approximately 18–22% while maintain­
+ing high accuracy and convergence stability.
+Scalability is achieved through federated training and 
+hierarchical data processing at Edge, Fog, and Cloud lay­
+ers. The framework scales linearly with the number of 
+nodes k, i.e., O(k), as each node independently performs 
+local updates. In contrast, centralized models such as GAN-
+LSTM [7] exhibit O(k2) scalability due to centralized syn­
+chronization overhead. Experimental results confirm that 
+the proposed framework maintains consistent accuracy and 
+low latency even when scaling from 10 to 100 edge nodes, 
+demonstrating robust horizontal scalability and distributed 
+adaptability.
+In federated learning, communication cost primarily 
+depends on the size of model updates transmitted during 
+each global iteration. If each model update has dimension­
+ality d and there are R communication rounds, the total 
+communication overhead is O(k × R × d). By employing 
+Table 4  Comparative Complexity Evaluation of the Proposed and Existing Models
+Model
+Time
+Space
+Scalability
+Comm. Cost
+Efficiency
+GAN-LSTM [7]
+O(n2d)
+High
+Low (O(k2))
+High
+Moderate
+Transformer IDS-INT [33]
+O(L2d)
+High
+Medium
+High
+Moderate
+Fed-Inforce-Fusion [45]
+O(kd)
+Medium
+High
+Medium
+High
+Collaborative SRU [44]
+O(kd)
+Medium
+High
+Medium
+High
+Proposed GAN-DQN-FL
+O(nd2 + E|S||A| + kd)
+Low
+Very High
+Low
+Very High
+1 3
+  119 
+ 
+Page 22 of 25
+Cluster Computing          (2026) 29:119 
+4.	
+Sharma, A., Chauhan, S.: Sensor Fusion for Distributed Detection 
+of Mobile Intruders in Surveillance Wireless Sensor Networks. 
+IEEE Sens. J. 20(24), 15224–15231 (2020). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​
+0​9​/​J​S​E​N​.​2​0​2​0​.​3​0​0​9​8​2​8
+5.	
+C. Chakraborty, S. M. Nagarajan, G. G. Devarajan, T. V. Ramana, 
+R. Mohanty, Intelligent AI-based Healthcare Cyber Security Sys­
+tem using Multi-Source Transfer Learning Method, ACM Trans­
+actions on Sensor Networks, 2023, Pages Just Accepted, ​h​t​t​p​s​:​/​/​d​
+o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​5​9​7​2​1​0​.
+6.	
+Myneni, S., Agrawal, G., Deng, Y., Chowdhary, A., Vadnere, N., 
+Huang, D.: SCVS: On AI and Edge Clouds Enabled Privacy-
+preserved Smart-city Video Surveillance Services. ACM Trans­
+actions on Internet of Things 3(4), 28–54 (2022). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​
+1​0​.​1​1​4​5​/​3​5​4​2​9​5​3
+7.	
+Yue, M., Zheng, H., Cui, H., Wu, Z.: GAN-LSTM-Based ADS-B 
+Attack Detection in the Context of Air Traffic Control. IEEE 
+Internet of Things Journal 10(14), 12651–12665 (2023). ​h​t​t​p​s​:​/​/​d​
+o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​J​I​O​T​.​2​0​2​3​.​3​2​5​2​8​0​9
+8.	
+Jiang, M., Jung, T., Karl, R., Zhao, T.: Federated Dynamic Graph 
+Neural Networks with Secure Aggregation for Video-based Dis­
+tributed Surveillance. ACM Transactions on Intelligent Systems 
+and Technology 13(4), 56–78 (2022). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​5​0​
+1​8​0​8
+9.	
+N. Ram, D. Kumar, Effective Cyber Attack Detection in an IoMT-
+Smart System using Deep Convolutional Neural Networks and 
+Machine Learning Algorithms, Proceedings of the Second Inter­
+national Conference on Advanced Technologies in Intelligent 
+Control, Environment, Computing & Communication Engineer­
+ing (ICATIECE), 2022, Pages 1-6, ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​I​C​A​T​I​
+E​C​E​5​6​3​6​5​.​2​0​2​2​.​1​0​0​4​6​7​3​5​.
+10.	 Wang, H.-M., Zhang, Y., Zhang, X., Li, Z.: Secrecy and Covert 
+Communications Against UAV Surveillance via Multi-Hop Net­
+works. IEEE Transactions on Communications 68(1), 389–401 
+(2020). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​C​O​M​M​.​2​0​1​9​.​2​9​5​0​9​4​0
+11.	 Qaraqe, M., et al.: PublicVision: A Secure Smart Surveillance 
+System for Crowd Behavior Recognition. IEEE Access 12, 
+26474–26491 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​A​C​C​E​S​S​.​2​0​2​4​.​3​3​
+6​6​6​9​3
+12.	 Xu, H., Sun, L.: Wireless Surveillance via Proactive Eavesdrop­
+ping and Rotated Jamming. IEEE Trans. Veh. Technol. 68(11), 
+10713–10727 (2019). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​V​T​.​2​0​1​9​.​2​9​3​6​8​7​
+0
+13.	 Aceto, G., Giampaolo, F., Guida, C., Izzo, S., Pescapè, A., Pic­
+cialli, F., Prezioso, E.: Synthetic and privacy-preserving traffic 
+trace generation using generative AI models for training Net­
+work Intrusion Detection Systems. J. Netw. Comput. Appl. 229, 
+103926 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​j​n​c​a​.​2​0​2​4​.​1​0​3​9​2​6
+14.	 Khan, I.A., Moustafa, N., Razzak, I., Tanveer, M., Pi, D., Pan, Y., 
+Ali, B.S.: XSRU-IoMT: Explainable simple recurrent units for 
+threat detection in Internet of Medical Things networks. Future 
+Generation Computer Systems 127, 181–193 (2022). ​h​t​t​p​s​:​/​/​d​o​i​
+.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​f​u​t​u​r​e​.​2​0​2​1​.​0​9​.​0​1​0
+15.	 Midi, D., Sultana, S., Bertino, E.: A System for Response and 
+Prevention of Security Incidents in Wireless Sensor Networks. 
+ACM Transactions on Sensor Networks 13(1), 1–38 (2017). ​h​t​t​p​
+s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​2​9​9​6​1​9​5
+16.	 Hernandez-Jaimes, M.L., Martinez-Cruz, A., Ramirez-Gutiérrez, 
+K.A., Feregrino-Uribe, C.: Artificial intelligence for IoMT secu­
+rity: A review of intrusion detection systems, attacks, datasets 
+and Edge-Fog-Cloud architectures. Internet of Things 23, 100887 
+(2023). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​i​o​t​.​2​0​2​3​.​1​0​0​8​8​7
+17.	 Laouira, M.L., Abdelli, A., Othman, J.B., Kim, H.: An Efficient 
+WSN Based Solution for Border Surveillance. IEEE Transactions 
+on Sustainable Computing 6(1), 54–65 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​
+1​1​0​9​/​T​S​U​S​C​.​2​0​1​9​.​2​9​0​4​8​5​5
+outperforming traditional IDS such as NSL-KDD and IoT-
+23, which typically achieve 85–90% accuracy. The frame­
+work also achieves a 15–20% reduction in latency compared 
+to cloud-centric models and maintains a 99% privacy pres­
+ervation rate, validating its efficiency, scalability, and reli­
+ability for real-time intrusion detection in sensitive IoMT 
+networks.
+Although the system demonstrates strong performance, 
+certain limitations persist, notably the computational over­
+head of GAN training and synchronization delays in fed­
+erated learning. Future work will focus on developing 
+lightweight GAN variants for resource-constrained edge 
+devices to enable faster convergence and deployment. Fur­
+thermore, asynchronous and communication-efficient FL 
+strategies will be explored to reduce coordination costs, 
+while integrating differential privacy and secure aggrega­
+tion methods will further enhance data confidentiality. 
+Overall, the proposed framework establishes a resilient, 
+privacy-aware, and scalable foundation for intelligent IoMT 
+security, with promising applications in smart healthcare, 
+industrial IoT, and autonomous surveillance.
+Author Contributions  Rajesh Kumar Gunupudi has developed con­
+cept and methodology, Ganesh Naidu Ummadisetti has done related 
+work, Mangathayaru N has done algorithms, Jeevan Nagendra Yalla 
+has done methodology, Ravikiran K has done implementations, Krish­
+na Bhimavarapu has done results section.
+Funding  Authors declare that no funding available.
+Data Availability  No datasets were generated or analysed during the 
+current study.
+Declarations
+Conflict of interests  Authors declare that there is no conflict of interest.
+Ethical approval and consent to participate  Yes.
+Consent for publication  Yes.
+References
+1.	
+Lazrek, G., Chetioui, K., Balboul, Y., Mazer, S., Bekkali, M.E.: 
+An RFE/Ridge-ML/DL based anomaly intrusion detection 
+approach for securing IoMT system. Results in Engineering 23, 
+102659 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​r​i​n​e​n​g​.​2​0​2​4​.​1​0​2​6​5​9
+2.	
+Han, J., Ren, Y.-F., Brighente, A., Conti, M.: RANGO: A Novel 
+Deep Learning Approach to Detect Drones Disguising from 
+Video Surveillance Systems. ACM Transactions on Intelligent 
+Systems and Technology 15(2), 31–52 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​
+1​1​4​5​/​3​6​4​1​2​8​2
+3.	
+Natarajan, P., Atrey, P.K., Kankanhalli, M.: Multi-Camera Coor­
+dination and Control in Surveillance Systems: A Survey. ACM 
+Trans. Multimed. Comput. Commun. Appl. 11(4), 57–87 (2015). ​
+h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​2​7​1​0​1​2​8
+1 3
+Page 23 of 25 
+  119 
+Cluster Computing          (2026) 29:119 
+for imbalanced network traffic. Digital Communications and Net­
+works 10(1), 190–204 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​d​c​a​n​.​2​0​2​
+3​.​0​3​.​0​0​8
+34.	 Lodha, L., Baghela, V.S., Bhuvana, J., Bhatt, R.: A blockchain-
+based secured system using the Internet of Medical Things 
+(IoMT) network for e-healthcare monitoring. Measurement: Sen­
+sors 30, 100904 (2023). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​m​e​a​s​e​n​.​2​0​2​3​.​1​
+0​0​9​0​4
+35.	 Wazid, M., Das, A.K., Shetty, S., Gope, P., Rodrigues, J.J.P.C.: 
+Security in 5G-Enabled Internet of Things Communication: 
+Issues. Challenges, and Future Research Roadmap, IEEE Access 
+9, 4466–4489 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​A​C​C​E​S​S​.​2​0​2​0​.​3​0​4​
+7​8​9​5
+36.	 Yahyaoui, A., Abdellatif, T., Yangui, S., Attia, R.: READ-IoT: 
+Reliable Event and Anomaly Detection Framework for the Inter­
+net of Things. IEEE Access 9, 24168–24186 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​
+r​g​/​1​0​.​1​1​0​9​/​A​C​C​E​S​S​.​2​0​2​1​.​3​0​5​6​1​4​9
+37.	 Yu, T., Wang, X., Hu, J.: A Fast Hierarchical Physical Topol­
+ogy Update Scheme for Edge-Cloud Collaborative IoT Systems. 
+IEEE/ACM Trans. Networking 29(5), 2254–2266 (2021). ​h​t​t​p​s​:​/​/​
+d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​N​E​T​.​2​0​2​1​.​3​0​8​5​0​3​1
+38.	 Castro, J.L., Delgado, M., Medina, J., Ruiz-Lozano, M.D.: Intel­
+ligent surveillance system with integration of heterogeneous 
+information for intrusion detection. Expert Systems with Appli­
+cations 38(9), 11182–11192 (2011). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​e​s​w​
+a​.​2​0​1​1​.​0​2​.​1​6​5
+39.	 Park, P., Khadilkar, H., Balakrishnan, H., Tomlin, C.J.: High Con­
+fidence Networked Control for Next Generation Air Transporta­
+tion Systems. IEEE Transactions on Automatic Control 59(12), 
+3357–3372 (2014). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​A​C​.​2​0​1​4​.​2​3​5​2​0​1​1
+40.	 Chen, W., Meng, X., Liu, J., Guo, H., Mao, B.: Countering Large-
+Scale Drone Swarm Attack by Efficient Splitting. IEEE Trans. 
+Veh. Technol. 71(9), 9967–9979 (2022). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​
+/​T​V​T​.​2​0​2​2​.​3​1​7​8​8​2​1
+41.	 Ramasamy, L.K., Khan, F.K.P., Imoize, A.L., Ogbebor, J.O., 
+Kadry, S., Rho, S.: Blockchain-Based Wireless Sensor Net­
+works for Malicious Node Detection: A Survey. IEEE Access 9, 
+128765–128785 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​A​C​C​E​S​S​.​2​0​2​1​.​3​
+1​1​1​9​2​3
+42.	 Khashan, O.A.: Blockchain-machine learning fusion for 
+enhanced malicious node detection in wireless sensor networks. 
+Knowledge-Based Systems 304, 112557 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​
+0​.​1​0​1​6​/​j​.​k​n​o​s​y​s​.​2​0​2​4​.​1​1​2​5​5​7
+43.	 Aribilola, I., Asghar, M.N., Lee, B.: SecureCam: Selective Detec­
+tion and Encryption Enabled Application for Dynamic Camera 
+Surveillance Videos. IEEE Transactions on Consumer Electron­
+ics 69(2), 156–169 (2023). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​C​E​.​2​0​2​2​.​3​2​
+2​8​6​7​9
+44.	 Khan, I.A., Razzak, I., Pi, D., Zia, U., Kamal, S., Hussain, Y.: 
+A Novel Collaborative SRU Network With Dynamic Behaviour 
+Aggregation, Reduced Communication Overhead and Explain­
+able Features. IEEE Journal of Biomedical and Health Informat­
+ics 28(6), 3228–3235 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​J​B​H​I​.​2​0​2​4​.​
+3​3​5​2​0​1​3
+45.	 Khan, I.A., Razzak, I., Pi, D., Khan, N., Hussain, Y., Li, B., Kou­
+sar, T.: Fed-Inforce-Fusion: A federated reinforcement-based 
+fusion model for security and privacy protection of IoMT net­
+works against cyber-attacks. Information Fusion 101, 102002 
+(2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​i​n​f​f​u​s​.​2​0​2​3​.​1​0​2​0​0​2
+46.	 Khan, T., et al.: A Novel and Comprehensive Trust Estimation 
+Clustering Based Approach for Large Scale Wireless Sensor Net­
+works. IEEE Access 7, 58221–58240 (2019). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​
+1​0​9​/​A​C​C​E​S​S​.​2​0​1​9​.​2​9​1​4​7​6​9
+47.	 Gong, X., Chen, X., Zhong, Z., Chen, W.: Enhanced Few-Shot 
+Learning for Intrusion Detection in Railway Video Surveillance. 
+18.	 Shahbaz, A., Jo, K.-H.: Deep Atrous Spatial Features-Based 
+Supervised Foreground Detection Algorithm for Industrial Sur­
+veillance Systems. IEEE Transactions on Industrial Informatics 
+17(7), 4818–4826 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​I​I​.​2​0​2​0​.​3​0​1​7​
+0​7​8
+19.	 Lian, J., Du, C., Lou, J., Chen, L., Yuan, X.: EchoSensor: Fine-
+grained Ultrasonic Sensing for Smart Home Intrusion Detection. 
+ACM Transactions on Sensor Networks 20(1), 10–34 (2023). ​h​t​t​
+p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​6​1​5​6​5​8
+20.	 Cordero, C.G., Vasilomanolakis, E., Wainakh, A., Mühläuser, M., 
+Nadjm-Tehrani, S.: On Generating Network Traffic Datasets with 
+Synthetic Attacks for Intrusion Detection. ACM Transactions on 
+Privacy and Security 24(2), 8–39 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​
+3​4​2​4​1​5​5
+21.	 Lyu, C., Liu, Y., Wang, X., Chen, Y., Jin, J., Yang, J.: Visual Early 
+Leakage Detection for Industrial Surveillance Environments. 
+IEEE Transactions on Industrial Informatics 18(6), 3670–3680 
+(2022). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​I​I​.​2​0​2​1​.​3​1​2​0​0​2​7
+22.	 Zohourian, A., Dadkhah, S., Molyneaux, H., Neto, E.C.P., Ghor­
+bani, A.A.: IoT-PRIDS: Leveraging packet representations for 
+intrusion detection in IoT networks. Computers & Security 146, 
+104034 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​c​o​s​e​.​2​0​2​4​.​1​0​4​0​3​4
+23.	 Huang, Q., Lu, Y., Luo, Z., Wang, H., Wu, F., Chen, G., Zhang, 
+Q.: Rethinking Privacy Risks from Wireless Surveillance Cam­
+era. ACM Transactions on Sensor Networks 19(3), 60–81 (2023). ​
+h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​5​7​0​5​0​4
+24.	 Korium, M.S., Saber, M., Ahmed, A.M., Narayanan, A., Nardelli, 
+P.H.J.: Image-based intrusion detection system for GPS spoofing 
+cyberattacks in unmanned aerial vehicles. Ad Hoc Networks 163, 
+103597 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​a​d​h​o​c​.​2​0​2​4​.​1​0​3​5​9​7
+25.	 Serrano, W.: CyberAIBot: Artificial Intelligence in an Intrusion 
+Detection System for CyberSecurity in the IoT. Futur. Gener. 
+Comput. Syst. 137, 107543 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​f​u​t​
+u​r​e​.​2​0​2​4​.​1​0​7​5​4​3
+26.	 Kayan, H., Heartfield, R., Rana, O., Burnap, P., Perera, C.: 
+CASPER: Context-Aware IoT Anomaly Detection System for 
+Industrial Robotic Arms. ACM Transactions on Internet of Things 
+5(3), 18–54 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​6​7​0​4​1​4
+27.	 C. Han, T. Li, Q. Chen, Y. Wu, J. Qin, Distributed and Collab­
+orative Lightweight Edge Federated Learning for IoT Zombie 
+Devices Detection, ACM Transactions on Sensor Networks, 
+2024, Pages Just Accepted, ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​6​9​1​6​3​4​.
+28.	 Bagga, P., Mitra, A., Das, A.K., Vijayakumar, P., Park, Y., Karup­
+piah, M.: Secure biometric-based access control scheme for future 
+IoT-enabled cloud-assisted video surveillance system. Comput. 
+Commun. 195, 27–39 (2022). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​c​o​m​c​o​m​
+.​2​0​2​2​.​0​8​.​0​0​3
+29.	 Javeed, D., Saeed, M.S., Adil, M., Kumar, P., Jolfaei, A.: A fed­
+erated learning-based zero trust intrusion detection system for 
+Internet of Things. Ad Hoc Networks 162, 103540 (2024). ​h​t​t​p​s​:​/​
+/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​a​d​h​o​c​.​2​0​2​4​.​1​0​3​5​4​0
+30.	 D. Javeed, T. Gao, M. S. Saeed, P. Kumar, R. Kumar, A. Jolfaei, 
+A Softwarized Intrusion Detection System for IoT-Enabled Smart 
+Healthcare System, ACM Transactions on Internet Technology, 
+2023, Pages Just Accepted, ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​6​3​4​7​4​8​.
+31.	 Chaabouni, N., Mosbah, M., Zemmari, A., Sauvignac, C., Faruki, 
+P.: Network Intrusion Detection for IoT Security Based on Learn­
+ing Techniques. IEEE Communications Surveys & Tutorials 
+21(3), 2671–2701 (2019). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​C​O​M​S​T​.​2​0​1​9​
+.​2​8​9​6​3​8​0
+32.	 Abdalgawad, N., Sajun, A., Kaddoura, Y., Zualkernan, I.A., 
+Aloul, F.: Generative Deep Learning to Detect Cyberattacks for 
+the IoT-23 Dataset. IEEE Access 10, 6430–6441 (2022). ​h​t​t​p​s​:​/​/​d​
+o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​A​C​C​E​S​S​.​2​0​2​1​.​3​1​4​0​0​1​5
+33.	 Ullah, F., Ullah, S., Srivastava, G., Lin, J.C.-W.: IDS-INT: Intru­
+sion detection system using transformer-based transfer learning 
+1 3
+  119 
+ 
+Page 24 of 25
+Cluster Computing          (2026) 29:119 
+61.	 Albanese, M., Molinaro, C., Persia, F., Picariello, A., Subrah­
+manian, V.S.: Discovering the Top-k Unexplained Sequences in 
+Time-Stamped Observation Data. IEEE Trans. Knowl. Data Eng. 
+26(3), 577–594 (2014). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​K​D​E​.​2​0​1​3​.​3​3
+62.	 Hamza, A., Gharakheili, H.H., Pering, T., Sivaraman, V.: Com­
+bining Device Behavioral Models and Building Schema for 
+Cybersecurity of Large-Scale IoT Infrastructure. IEEE Internet of 
+Things Journal 9(23), 24174–24185 (2022). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​
+0​9​/​J​I​O​T​.​2​0​2​2​.​3​1​8​9​3​5​0
+63.	 Li, W., Su, Z., Zhang, K.: Security Solutions for IoT-Enabled 
+Applications Against the Disease Pandemic. IEEE Internet of 
+Things Magazine 4(4), 100–106 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​
+/​I​O​T​M​.​0​0​1​.​2​1​0​0​0​5​6
+64.	 d’Afflisio, E., Braca, P., Willett, P.: Malicious AIS Spoofing 
+and Abnormal Stealth Deviations: A Comprehensive Statisti­
+cal Framework for Maritime Anomaly Detection. IEEE Trans. 
+Aerosp. Electron. Syst. 57(4), 2093–2108 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​
+1​0​.​1​1​0​9​/​T​A​E​S​.​2​0​2​1​.​3​0​8​3​4​6​6
+65.	 Al-Khateeb, H., Epiphaniou, G., Reviczky, A., Karadimas, P., 
+Heidari, H.: Proactive Threat Detection for Connected Cars Using 
+Recursive Bayesian Estimation. IEEE Sens. J. 18(12), 4822–4831 
+(2018). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​J​S​E​N​.​2​0​1​7​.​2​7​8​2​7​5​1
+66.	 Aldao, E., Veiga-López, F., González-deSantos, L.M., González-
+Jorge, H.: Enhancing UAV Classification With Synthetic Data: 
+GMM LiDAR Simulator for Aerial Surveillance Applications. 
+IEEE Sens. J. 24(16), 26960–26970 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​
+1​0​9​/​J​S​E​N​.​2​0​2​4​.​3​4​2​0​7​2​3
+67.	 Liu, Y., Wang, J., Li, J., Niu, S., Song, H.: Machine Learning for 
+the Detection and Identification of Internet of Things Devices: A 
+Survey. IEEE Internet of Things Journal 9(1), 298–320 (2022). ​h​
+t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​J​I​O​T​.​2​0​2​1​.​3​0​9​9​0​2​8
+68.	 Kwon, B., Kim, T.: Toward an Online Continual Learning Archi­
+tecture for Intrusion Detection of Video Surveillance. IEEE 
+Access 10, 89732–89744 (2022). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​A​C​C​E​
+S​S​.​2​0​2​2​.​3​2​0​1​1​3​9
+69.	 S. Pang, J. Luo, X. Zhao, J. Chen, F. Wang, J. Yin, DTSSN: A 
+Distributed Trustworthy Sensor Service Network Architecture for 
+Smart City, ACM Transactions on Sensor Networks, 2024, Pages 
+Just Accepted, ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​6​4​9​8​9​3​.
+70.	 Wang, Z., Hou, J., Wu, G., Liu, S., Luo, P., Li, X.: Efficient Task-
+driven Video Data Privacy Protection for Smart Camera Surveil­
+lance System. ACM Transactions on Sensor Networks 20(4), 
+83–104 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​6​2​5​8​2​5
+71.	 Gilani, S.M., Anjum, A., Khan, A., Syed, M.H., Moqurrab, S.A., 
+Srivastava, G.: A robust Internet of Drones security surveillance 
+communication network based on IOTA. Internet of Things 25, 
+101066 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​i​o​t​.​2​0​2​4​.​1​0​1​0​6​6
+Publisher's Note  Springer Nature remains neutral with regard to juris­
+dictional claims in published maps and institutional affiliations.
+Springer Nature or its licensor (e.g. a society or other partner) holds 
+exclusive rights to this article under a publishing agreement with the 
+author(s) or other rightsholder(s); author self-archiving of the accepted 
+manuscript version of this article is solely governed by the terms of 
+such publishing agreement and applicable law.
+IEEE Trans. Intell. Transp. Syst. 23(8), 11301–11313 (2022). ​h​t​t​p​
+s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​I​T​S​.​2​0​2​1​.​3​1​0​2​6​1​3
+48.	 Bisio, I., Garibotto, C., Lavagetto, F., Sciarrone, A., Zappatore, 
+S.: Blind Detection: Advanced Techniques for WiFi-Based Drone 
+Surveillance. IEEE Transactions on Vehicular Technology 68(1), 
+938–946 (2019). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​V​T​.​2​0​1​8​.​2​8​8​4​7​6​7
+49.	 Rehman, A., Haseeb, K., Alam, T., Alamri, F.S., Saba, T., Song, 
+H.: Intelligent Secured Traffic Optimization Model for Urban 
+Sensing Applications With Software Defined Network. IEEE 
+Sens. J. 24(5), 5654–5661 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​J​S​E​N​
+.​2​0​2​3​.​3​3​3​1​3​1​1
+50.	 Wang, J., Wang, W., Wang, C., Song, M.: Spectrum Activity 
+Surveillance: Modeling and Analysis From Perspectives of Sur­
+veillance Coverage and Culprit Detection. IEEE Transactions on 
+Mobile Computing 21(5), 1829–1846 (2022). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​
+1​0​9​/​T​M​C​.​2​0​2​0​.​3​0​3​2​4​3​4
+51.	 Çevik, N., Akleylek, S.: SoK of Machine Learning and Deep 
+Learning Based Anomaly Detection Methods for Automatic 
+Dependent Surveillance-Broadcast. IEEE Access 12, 35643–
+35662 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​A​C​C​E​S​S​.​2​0​2​4​.​3​3​6​9​1​8​1
+52.	 Khan, I.A., Pi, D., Kamal, S., Alsuhaibani, M., Alshammari, 
+B.M.: Federated-Boosting: A Distributed and Dynamic Boost­
+ing-Powered Cyber-Attack Detection Scheme for Security and 
+Privacy of Consumer IoT. IEEE Transactions on Consumer Elec­
+tronics 71(2), 6340–6347 (2025). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​T​C​E​.​2​0​
+2​4​.​3​4​9​9​9​4​2
+53.	 Kim, J., Lee, J., Ko, H., Oh, D., Han, S., Jeong, G., Oh, H.: Auth­
+Cropper: Authenticated Image Cropper for Privacy Preserving 
+Surveillance Systems. ACM Transactions on Embedded Comput­
+ing Systems 18(5s), 62–79 (2019). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​3​5​8​1​
+9​5
+54.	 Aribilola, I., Lee, B., Asghar, M.N.: Pixel tampering detection in 
+encrypted surveillance videos on resource-constrained devices. 
+Internet of Things 25, 101058 (2024). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​i​o​
+t​.​2​0​2​3​.​1​0​1​0​5​8
+55.	 Abba, S., Bizi, A.M., Lee, J.-A., Bakouri, S., Crespo, M.L.: Real-
+time object detection, tracking, and monitoring framework for 
+security surveillance systems. Heliyon 10(15), e34922 (2024). ​h​t​
+t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​h​e​l​i​y​o​n​.​2​0​2​4​.​e​3​4​9​2​2
+56.	 Khashan, O.A.: Dual-stage machine learning approach for 
+advanced malicious node detection in WSNs. Ad Hoc Networks 
+166, 103672 (2025). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​a​d​h​o​c​.​2​0​2​4​.​1​0​3​6​7​
+2
+57.	 Bentafat, E., Rathore, M.M., Bakiras, S.: Towards real-time 
+privacy-preserving video surveillance. Comput. Commun. 180, 
+97–108 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​0​1​6​/​j​.​c​o​m​c​o​m​.​2​0​2​1​.​0​9​.​0​0​9
+58.	 Sardar, A., Umer, S., Rout, R.K., Wang, S.-H., Tanveer, M.: A 
+Secure Face Recognition for IoT-enabled Healthcare System. 
+ACM Transactions on Sensor Networks 19(3), 52–75 (2023). ​h​t​t​
+p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​4​5​/​3​5​3​4​1​2​2
+59.	 Anagnostopoulos, T., et al.: Challenges and Solutions of Surveil­
+lance Systems in IoT-Enabled Smart Campus: A Survey. IEEE 
+Access 9, 131926–131954 (2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​A​C​C​E​
+S​S​.​2​0​2​1​.​3​1​1​4​4​4​7
+60.	 Yahuza, M., et al.: Internet of Drones Security and Privacy Issues: 
+Taxonomy and Open Challenges. IEEE Access 9, 57243–57270 
+(2021). ​h​t​t​p​s​:​/​/​d​o​i​.​o​r​g​/​1​0​.​1​1​0​9​/​A​C​C​E​S​S​.​2​0​2​1​.​3​0​7​2​0​3​0
+1 3
+Page 25 of 25 
+  119 
